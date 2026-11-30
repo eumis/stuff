@@ -1,0 +1,6 @@
+exe: gopls
+description: go lsp
+version: gopls version
+latest: go list -m golang.org/x/tools/gopls@latest
+load: GOBIN="$PWD" go install golang.org/x/tools/gopls@latest
+install: install -m 755 ./gopls "$install_dir/gopls"
