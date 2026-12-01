@@ -1,3 +1,6 @@
 template: github
 description: rust lsp
 source: https://github.com/rust-lang/rust-analyzer
+version: cat $version_path
+install_hook: echo $version > $version_path
+uninstall_hook: rm $version_path
