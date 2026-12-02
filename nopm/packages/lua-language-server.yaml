@@ -1,0 +1,10 @@
+template: github
+description: lua lsp
+source: https://github.com/luals/lua-language-server
+install: |
+  cp -r "content" $opt_dir/lua-language-server
+  ln -sf $opt_dir/lua-language-server/bin/lua-language-server $install_dir/lua-language-server
+uninstall: |
+  rm -rf $opt_dir/lua-language-server
+  rm -f $install_dir/lua-language-server
+cleanup: echo 'cleanup'
