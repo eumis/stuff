@@ -1,0 +1,4 @@
+template: github
+description: slint lsp
+source: https://github.com/slint-ui/slint
+asset_word: slint-lsp
