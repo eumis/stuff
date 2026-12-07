@@ -31,6 +31,9 @@ echo "zoxide init fish | source" >> ~/.config/fish/config.fish
 sudo pacman -S yazi --noconfirm
 
 # dev tools
+
+sudo pacman -S uv --noconfirm
+
 sudo pacman -S lazygit --noconfirm
 sudo pacman -S wl-clipboard --noconfirm
 sudo pacman -S docker docker-compose --noconfirm

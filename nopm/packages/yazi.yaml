@@ -10,4 +10,3 @@ uninstall: |
   rm -f $install_dir/ya
   rm -f $install_dir/yazi
   rm -rf $opt_dir/yazi
-cleanup: echo "cleanup"

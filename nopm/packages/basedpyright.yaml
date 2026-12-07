@@ -1,0 +1,7 @@
+template: github
+description: python lsp
+source: https://github.com/DetachHead/basedpyright
+load:
+prepare: 
+install: uv tool install basedpyright==$version
+uninstall: uv tool uninstall basedpyright
