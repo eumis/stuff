@@ -1,0 +1,9 @@
+template: github
+description: Python package and project manager
+skip: ["arch"]
+source: https://github.com/astral-sh/uv
+install: fd -t f uv ./content -X install -m 755 -t $install_dir/
+uninstall: |
+  rm $install_dir/uv
+  rm $install_dir/uvx
+cleaup:
