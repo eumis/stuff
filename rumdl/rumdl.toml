@@ -9,11 +9,11 @@
 # disable = ["MD013", "MD033"]
 
 # List of rules to enable exclusively (replaces defaults; only these rules will run)
-enable = ["MD060"]
+# enable = ["MD001", "MD003", "MD004"]
 
 # Additional rules to enable on top of defaults (additive, does not replace)
 # Use this to activate opt-in rules like MD060, MD063, MD072, MD073, MD074
-# extend-enable = ["MD060", "MD063"]
+extend-enable = ["MD060"]
 
 # Additional rules to disable on top of the disable list (additive)
 # extend-disable = ["MD041"]
