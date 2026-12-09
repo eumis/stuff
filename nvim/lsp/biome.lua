@@ -32,7 +32,7 @@ return {
         'javascriptreact',
         'json',
         'jsonc',
-        'markdown',
+        -- 'markdown',
         'svelte',
         'typescript',
         'typescriptreact',
