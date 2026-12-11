@@ -58,7 +58,7 @@ return {
 
             dap.adapters.codelldb = {
                 type = "executable",
-                command = vim.fn.stdpath("data") .. "/mason/bin/codelldb",
+                command = "codelldb",
             }
             require("dap").configurations.rust = {}
 

@@ -1,0 +1,13 @@
+template: github
+description: A VSCode debugger extension for native code, powered by LLDB
+skip: ["windows"]
+source: https://github.com/vadimcn/codelldb
+version: cat $version_path
+install: |
+  cp -r ./content $opt_dir/codelldb
+  ln -sf $opt_dir/codelldb/extension/adapter/codelldb $install_dir/codelldb
+  echo $version > $version_path
+uninstall: |
+  rm -f $install_dir/codelldb
+  rm -rf $opt_dir/codelldb
+  rm $version_path

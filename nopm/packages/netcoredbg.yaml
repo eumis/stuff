@@ -1,0 +1,14 @@
+template: github
+description: managed code debugger with GDB/MI, VSCode DAP and CLI interfaces for CoreCLR.
+skip: ["windows"]
+source: https://github.com/Samsung/netcoredbg
+version: cat $version_path
+version_regex: \d+\.\d+\.\d+-\d+
+install: |
+  cp -r ./content/netcoredbg $opt_dir/netcoredbg
+  ln -sf $opt_dir/netcoredbg/netcoredbg $install_dir/netcoredbg
+  echo $version > $version_path
+uninstall: |
+  rm -f $install_dir/netcoredbg
+  rm -rf $opt_dir/netcoredbg
+  rm $version_path
