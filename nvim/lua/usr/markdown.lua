@@ -64,7 +64,8 @@ local function in_table(row, line)
     return false
 end
 
----Insert an empty table row below the current line and move the cursor into it
+---Insert a table row below the current line and move the cursor into it.
+---With col, text after col in its cell moves to the same cell of the new row.
 ---@param col integer? 0-based byte column whose cell the cursor goes to; nil for the first cell
 ---@return boolean inserted false when the current line is not a table row
 local function insert_row(col)
@@ -79,47 +80,74 @@ local function insert_row(col)
         return false
     end
 
+    -- cell the cursor goes to, and the cursor's byte offset inside it when the cursor
+    -- is in that cell (not in the indentation or after the last pipe)
     local current = first
+    local offset = nil
     if col then
+        local k0 = 1
         for k = 1, #segments do
             if starts[k] <= col then
-                current = k
+                k0 = k
             end
         end
-        current = math.max(first, math.min(last, current))
+        current = math.max(first, math.min(last, k0))
+        if current == k0 then
+            offset = col - starts[k0]
+        end
     end
 
-    local parts = {}
+    local old_parts, new_parts = {}, {}
     local len = 0
     local target = 0
+    local split = false
     for k, segment in ipairs(segments) do
         if k > 1 then
-            table.insert(parts, '|')
+            table.insert(old_parts, '|')
+            table.insert(new_parts, '|')
             len = len + 1
         end
-        local blank
+        local kept, blank = segment, nil
         if k < first then
             blank = segment -- keep indentation as is
         elseif k > last then
             blank = ''      -- drop trailing whitespace
         else
-            blank = string.rep(' ', vim.fn.strdisplaywidth(segment))
+            local width = vim.fn.strdisplaywidth(segment)
+            local moved = ''
+            if k == current and offset then
+                -- text after the cursor moves to the new row, padding keeps the column width
+                local before = segment:sub(1, offset)
+                moved = vim.trim(segment:sub(offset + 1))
+                if moved ~= '' then
+                    kept = before .. string.rep(' ', width - vim.fn.strdisplaywidth(before))
+                    split = true
+                end
+            end
+            -- padding space after the pipe: "| x"
+            local lead = (k > 1 and width > 1) and ' ' or ''
+            blank = lead .. moved .. string.rep(' ', math.max(0, width - #lead - vim.fn.strdisplaywidth(moved)))
+            if k == current then
+                target = len + #lead
+            end
         end
-        if k == current then
-            -- skip the padding space after the pipe: "| x"
-            target = len + ((k > 1 and #blank > 1) and 1 or 0)
-        end
-        table.insert(parts, blank)
+        table.insert(old_parts, kept)
+        table.insert(new_parts, blank)
         len = len + #blank
     end
 
-    vim.api.nvim_buf_set_lines(0, row, row, false, { table.concat(parts) })
+    local lines = { table.concat(new_parts) }
+    if split then
+        table.insert(lines, 1, table.concat(old_parts))
+    end
+    vim.api.nvim_buf_set_lines(0, split and row - 1 or row, row, false, lines)
     vim.api.nvim_win_set_cursor(0, { row + 1, target })
     return true
 end
 
----Insert mode: in a table, add an empty row below and put the cursor at the start
----of the cell in the same column; otherwise act as <CR>.
+---Insert mode: in a table, add a row below, move the text after the cursor in the
+---current cell into the same cell of the new row and put the cursor before it;
+---otherwise act as <CR>.
 M.new_line = function()
     if not insert_row(vim.api.nvim_win_get_cursor(0)[2]) then
         vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<CR>', true, false, true), 'n', false)
