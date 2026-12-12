@@ -6,4 +6,5 @@ vim.keymap.set("n", 't-', function() require("usr.markdown").set_task('-') end)
 vim.keymap.set("n", 't?', function() require("usr.markdown").set_task('?') end)
 vim.keymap.set("n", 't?', function() require("usr.markdown").set_task('?') end)
 
-vim.keymap.set("i", "<C-CR>", function() require("usr.markdown").set_task('?') end)
+vim.keymap.set("i", "<cr>", function() require("usr.markdown").new_line() end)
+vim.keymap.set("n", "o", function() require("usr.markdown").new_row() end)
