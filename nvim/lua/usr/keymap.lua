@@ -183,6 +183,14 @@ vim.keymap.set("n", '<F9>', function() require('dapui').toggle() end)
 -- markdown
 vim.keymap.set("n", 'gx', function() require('usr.url').open_url(vim.fn.expand('<cfile>')) end)
 vim.keymap.set("n", "<C-m>", function() require "usr.luamd".toggle() end)
+vim.keymap.set("n", "<C-w>", function()
+    local image = require "image"
+    if image.is_enabled() then
+        require "image".disable()
+    else
+        require "image".enable()
+    end
+end)
 
 -- ai
 -- vim.keymap.set('i', '<C-s>', function()
