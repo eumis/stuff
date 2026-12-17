@@ -1,5 +1,5 @@
--- Shows the copilot suggestion like ghost text, but on the right side of the
--- current window instead of inside the code.
+-- Shows the copilot suggestion like ghost text, but to the right of the current
+-- line instead of inside the code.
 --
 -- copilot.lua keeps doing the work (requests, debounce, accept keymaps), only its
 -- ghost text is hidden and rendered in a float here. The float never takes focus.
@@ -8,6 +8,8 @@ local M = {}
 
 -- part of the current window that the suggestion can cover
 local MAX_WIDTH_RATIO = 0.5
+-- columns between the last character of the line and the suggestion
+local LINE_GAP = 50
 -- same namespace and id as in copilot/suggestion/init.lua
 local ns = vim.api.nvim_create_namespace("copilot.suggestion")
 local extmark_id = 1
@@ -41,19 +43,21 @@ local function dedent(lines)
     return vim.tbl_map(function(line) return line:sub(indent + 1) end, lines)
 end
 
----Picks a place on the right that doesn't cover the line being edited
+---Picks a place LINE_GAP columns after the line being edited. If there is not
+---enough space, it moves left up to the window edge, but never covers the line.
 ---@param width integer
 ---@param height integer
 ---@return integer row, integer col, integer height
 local function get_position(width, height)
     local win = vim.api.nvim_get_current_win()
     local win_height = vim.api.nvim_win_get_height(win)
-    local col = vim.api.nvim_win_get_width(win) - width - 1 -- 1 for the border
     local cursor_row = vim.fn.winline() - 1
 
     local line_end = vim.fn.getwininfo(win)[1].textoff
         + vim.fn.strdisplaywidth(vim.api.nvim_get_current_line())
         - vim.fn.winsaveview().leftcol
+    local max_col = vim.api.nvim_win_get_width(win) - width - 1 -- 1 for the border
+    local col = math.min(line_end + LINE_GAP, max_col)
     local below = win_height - cursor_row - 1
     local above = cursor_row
 
