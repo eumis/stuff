@@ -11,6 +11,8 @@ return {
                     hide_during_completion = true,
                     debounce = 75,
                     trigger_on_accept = true,
+                    -- shown on the right side of the window instead of ghost text
+                    suggestion_notification = require("usr.copilot_preview").on_suggestion,
                     keymap = {
                         accept = "<C-a>",
                         accept_word = "<C-x>",
@@ -32,6 +34,7 @@ return {
                     ["."] = false,
                 },
             })
+            require("usr.copilot_preview").setup()
         end
     },
     {
