@@ -2,6 +2,8 @@ exe: kuplay-gui
 template: git
 source: em@homer:git/kuplay
 description: custom super player
+version_tag: echo "gui-$version"
+latest: git ls-remote --tags --refs em@homer:git/kuplay | rg "refs/tags/gui-" | awk '{print $2}' | sed -e 's/refs\/tags\/gui-//g' | sort -V | tail -n 1
 prepare: |
   cd ./repo/crates/kuplay-gui
   cargo build --release
